@@ -7,15 +7,15 @@
 <title>Остап Чумичев</title>
 <meta name="description" content="Программа «Скрытые механизмы сознания», личные консультации, эфиры и практика Dragon Flow.">
 <meta name="theme-color" content="#111314">
-<link rel="stylesheet" href="fonts.css?v=3"><link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="fonts.css?v=4"><link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="hero">
   <div class="scene"><picture><source media="(max-width:760px)" srcset="img/hall-m.webp"><img src="img/hall.webp" alt="Остап стоит в луче света внутри бетонного зала, а его тень двигается сама" fetchpriority="high"></picture><span class="shade" id="shade" aria-hidden="true"></span></div>
-  <nav><a class="logo" href="#">Остап Чумичев</a><a href="#program">Программа</a><a href="#talk">Консультация</a><a href="#flow">Практика</a></nav>
+  <nav><a class="logo" href="#">Остап Чумичев</a><a href="#course">Программа</a><a href="#talk">Консультация</a><a href="#flow">Практика</a></nav>
   <div class="intro">
     <h1>Исследую то, что управляет тобой незаметно</h1>
-    <a class="btn" href="#program">Программа</a>
+    <a class="btn" href="#course">Программа</a>
   </div>
 </header>
 
@@ -23,23 +23,28 @@
 <section class="say" id="say">
   <p class="vh">Замкнутый круг событий это программа внутри наших убеждений</p>
   <div class="loop" id="loop" aria-hidden="true"></div>
-  <button id="open" type="button">Разомкнуть</button>
+  <button id="open" type="button" aria-expanded="false" aria-controls="head">Разомкнуть</button>
 </section>
 
 <section class="program" id="program">
-  <div class="head">
+  <div class="fold" id="head"><div><div class="head">
     <h2>Скрытые механизмы сознания</h2>
     <div><p>Месячная программа о том, как на самом деле работает сознание. Учимся замечать автоматические реакции и осознанно с ними работать.</p>
     <a class="btn dark" href="https://t.me/ostapchum?text=Остап, здравствуйте! Хочу попасть на вашу программу">Хочу на программу</a></div>
-  </div>
+  </div></div></div>
   <div class="map" id="map"></div>
-  <div class="way">
+  <div class="course" id="course">
+    <div class="moons" id="moons" aria-hidden="true"></div>
+    <h2>Четыре недели вживую</h2>
+    <p class="sub">Программа «Скрытые механизмы сознания»</p>
+    <ul class="facts"><li>Раз в неделю живая встреча онлайн</li><li>Разбираем ситуации участников</li><li>Каждая встреча записывается</li><li>Между встречами практика</li></ul>
+    <h3 class="vh">Что проходим</h3>
     <ol>
-      <li><h3>Карта сознания</h3><p>Какие скрытые процессы управляют поведением и как их наблюдать.</p></li>
-      <li><h3>Автоматизмы и искажения</h3><p>Где мы думаем, что выбираем, а на деле действуем по шаблону.</p></li>
-      <li><h3>Память и эмоции</h3><p>Как они незаметно формируют решения и оценки.</p></li>
+      <li><b>Карта сознания</b><p>Какие скрытые процессы управляют поведением и как их наблюдать.</p></li>
+      <li><b>Автоматизмы и искажения</b><p>Где мы думаем, что выбираем, а на деле действуем по шаблону.</p></li>
+      <li><b>Память и эмоции</b><p>Как они незаметно формируют решения и оценки.</p></li>
     </ol>
-    <p class="how">Четыре недели, раз в неделю живая встреча онлайн. Разбираем ситуации участников, каждая встреча записывается, между встречами практика.</p>
+    <a class="btn" href="https://t.me/ostapchum?text=Остап, здравствуйте! Когда следующий набор на программу?">Узнать о следующем наборе</a>
   </div>
 </section>
 
@@ -60,10 +65,16 @@
   <p class="vh" id="note" aria-live="polite"></p>
 </section>
 
+<section class="now" id="next" data-until="2026-12-29T20:30:00+02:00">
+  <p class="when"><span id="soon">Открытый эфир</span> <b>Вторник, 29 декабря<br>19:00 по Киеву</b></p>
+  <h2 class="el" aria-label="Стихии"><span>Стихии</span><span>Стихии</span><span>Стихии</span><span>Стихии</span></h2>
+  <div><p>Как стихии управляют нами, как зажечь свой внутренний огонь и почему важно знать свою истинную природу.</p>
+  <a class="btn" href="https://t.me/ostapchum?text=СТИХИИ">Записаться на эфир</a></div>
+</section>
+
 <section class="live">
-  <h2>Эфиры</h2>
-  <ul>
-    <li id="next" data-until="2026-12-29T20:30:00+02:00"><a href="https://t.me/ostapchum?text=СТИХИИ"><b>Стихии</b><span>29 декабря, 19:00 по Киеву. Записаться</span></a></li>
+  <h2>Прошедшие эфиры</h2>
+  <ul id="gone">
     <li><b>Суть / Svarupa. Внутренний свет</b><span>ноябрь</span></li>
     <li><b>Переобучение ложного Я</b><span>октябрь</span></li>
     <li><b>Законы Вселенной, или Что нами управляет в тени</b><span>октябрь</span></li>
@@ -97,6 +108,6 @@
   <p class="nets"><a href="https://t.me/ostapchum">@ostapchum</a><a href="https://t.me/ostapchumichev">Telegram-канал</a><a href="https://www.instagram.com/ostap_chumichev/">Instagram</a></p></div>
   <p class="small">Консультации и практики не заменяют помощь врача или психотерапевта. Авторы съёмок указаны в постах Остапа в Instagram.</p>
 </footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
