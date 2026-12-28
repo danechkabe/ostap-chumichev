@@ -7,11 +7,11 @@
 <title>Остап Чумичев</title>
 <meta name="description" content="Программа «Скрытые механизмы сознания», личные консультации, эфиры и практика Dragon Flow.">
 <meta name="theme-color" content="#111314">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css?v=3"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="hero">
-  <picture><source media="(max-width:760px)" srcset="img/light-m.webp"><img src="img/light.webp" alt="Остап стоит в луче света внутри бетонного амфитеатра" fetchpriority="high"></picture>
+  <div class="scene"><picture><source media="(max-width:760px)" srcset="img/hall-m.webp"><img src="img/hall.webp" alt="Остап стоит в луче света внутри бетонного зала, а его тень двигается сама" fetchpriority="high"></picture><span class="shade" id="shade" aria-hidden="true"></span></div>
   <nav><a class="logo" href="#">Остап Чумичев</a><a href="#program">Программа</a><a href="#talk">Консультация</a><a href="#flow">Практика</a></nav>
   <div class="intro">
     <h1>Исследую то, что управляет тобой незаметно</h1>
@@ -20,7 +20,11 @@
 </header>
 
 <main>
-<section class="say"><p>Замкнутый круг событий<br>это программа внутри<br>наших убеждений</p></section>
+<section class="say" id="say">
+  <p class="vh">Замкнутый круг событий это программа внутри наших убеждений</p>
+  <div class="loop" id="loop" aria-hidden="true"></div>
+  <button id="open" type="button">Разомкнуть</button>
+</section>
 
 <section class="program" id="program">
   <div class="head">
@@ -40,7 +44,7 @@
 </section>
 
 <section class="talk" id="talk">
-  <picture><source media="(max-width:760px)" srcset="img/window-m.webp"><img src="img/window.webp" alt="Остап смотрит в окно на океан" loading="lazy"></picture>
+  <div class="slices" id="slices" role="img" aria-label="Остап смотрит в окно на океан"></div>
   <div>
     <h2>Личная консультация</h2>
     <p>Берём твой запрос и ищем, что за ним стоит: убеждения, семейные сценарии, внутренние ограничения. В отношениях, деньгах, самореализации.</p>
@@ -48,6 +52,12 @@
     <p class="price">Полтора часа, 200 €</p>
     <a class="btn dark" href="https://t.me/ostapchum?text=Привет! Хочу на личную консультацию">Записаться</a>
   </div>
+</section>
+
+<section class="wall">
+  <h2>С моей стены</h2>
+  <button class="deck" id="deck" type="button" aria-describedby="note"></button>
+  <p class="vh" id="note" aria-live="polite"></p>
 </section>
 
 <section class="live">
@@ -68,9 +78,10 @@
 </section>
 
 <section class="sky">
-  <picture><source media="(max-width:760px)" srcset="img/sky-m.webp"><img src="img/sky.webp" alt="Остап стоит спиной и смотрит на океан" loading="lazy"></picture>
-  <div><p class="q">Мы создаём себя каждый день. Вчерашний я не обязан определять сегодняшнего</p>
-  <p>Я много раз менял внешность, стиль, страну, мировоззрение и даже роли, в которых себя проявлял. Долгое время искал себя. А потом понял, что в поисках себя можно потеряться. <a href="https://t.me/ostapchumichev/274">Читать дальше</a></p></div>
+  <div class="view"><div class="scene"><picture><source media="(max-width:760px)" srcset="img/sky-m.webp"><img src="img/sky.webp" alt="Остап стоит спиной и смотрит на океан" loading="lazy"></picture></div>
+  <p class="q"><span>Мы создаём себя</span> <span>каждый день</span></p>
+  <div class="scene" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="img/man-m.webp"><img src="img/man.webp" alt="" loading="lazy"></picture></div></div>
+  <p class="tale">Я много раз менял внешность, стиль, страну, мировоззрение и даже роли, в которых себя проявлял. Долгое время искал себя. А потом понял, что в поисках себя можно потеряться. Вчерашний я не обязан определять сегодняшнего. <a href="https://t.me/ostapchumichev/274">Читать дальше</a></p>
 </section>
 
 <section class="past" id="past">
@@ -82,10 +93,10 @@
 
 <footer>
   <picture><source media="(max-width:760px)" srcset="img/sea-m.webp"><img src="img/sea.webp" alt="Остап бежит вдоль океана" loading="lazy"></picture>
-  <div><h2>Напиши мне</h2>
+  <div><h2 class="wave" id="wave" aria-label="Напиши мне">Напиши мне</h2>
   <p class="nets"><a href="https://t.me/ostapchum">@ostapchum</a><a href="https://t.me/ostapchumichev">Telegram-канал</a><a href="https://www.instagram.com/ostap_chumichev/">Instagram</a></p></div>
   <p class="small">Консультации и практики не заменяют помощь врача или психотерапевта. Авторы съёмок указаны в постах Остапа в Instagram.</p>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
