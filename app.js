@@ -1,37 +1,29 @@
-const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const live=$('#live');if(new Date>new Date(live.dataset.until))live.hidden=true;
+const $=s=>document.querySelector(s);
 
-/* первый экран: одна голова, разные роли */
-const roles=[['062_v','2026','Исследую сознание'],['853_2','2021','Модель, Zara'],['1105_0','2017','Золотая рыбка'],['785_0','2024','L’Officiel Türkiye'],['200_7','2026','Бегу марафон'],['1010_0','2017','D’SCENE'],['750_0','2025','Рубашка с рюшами'],['884_0','2020','Блондин, L’Officiel Hommes']];
-const figs=roles.map(([f],i)=>{const m=new Image;m.src=`img/h-${f}.webp`;m.alt='';if(!i)m.className='on';$('#figs').append(m);return m});
-let cur=0,auto=!calm,seen=true;
-const show=n=>{if(!figs[n].complete)return;figs[cur].className='';cur=n;figs[n].className='on';$('#yr').textContent=roles[n][1];$('#role').textContent=roles[n][2]};
-$('#role').textContent=roles[0][2];
-$('#stage').onclick=()=>{auto=false;show((cur+1)%figs.length)};
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('#stage'));
-setInterval(()=>{if(auto&&seen&&!document.hidden)show((cur+1)%figs.length)},1500);
+$('#map').innerHTML=[['Сознание','То, что мы замечаем',[['Намерения','То, что мы называем своим выбором. Часто решение формируется раньше, чем мы успеваем его осознать.'],['Решения','Мы объясняем их логикой, но на выбор влияют контекст, настроение и то, как был задан вопрос.'],['Рассуждения','Рациональный голос, который нередко объясняет уже принятое решение, а не принимает его.']]],
+['Предсознание','На границе внимания',[['Фильтр внимания','Решает, что вы заметите, а что пройдёт мимо. Мы видим мир не целиком, а то, к чему подготовлены.'],['Привычки','Автоматические сценарии поведения. Они экономят энергию, но запускаются без вашего участия.'],['Внутренний диалог','Постоянный поток комментариев о себе и мире. Его тон незаметно задаёт настроение и самооценку.']]],
+['Бессознательное','Глубинные программы',[['Эмоциональные реакции','Быстрые ответы тела и психики раньше мыслей. Именно они часто направляют решение.'],['Автобиографическая память','Память не хранит прошлое, а каждый раз заново собирает его, подстраивая под нынешние убеждения.'],['Убеждения о себе','Глубинные установки вроде «я справлюсь» или «я недостаточно хорош». Они управляют выбором задолго до рассуждений.'],['Социальные сценарии','Роли и ожидания, усвоенные в семье и обществе. Мы следуем им, не замечая, что это сценарий.'],['Когнитивные искажения','Системные ошибки мышления: подтверждение своей правоты, якорение, избегание потерь.']]]]
+.map(([n,s,l])=>`<div class="band"><div><h3>${n}</h3><p>${s}</p></div><div>${l.map(([a,b])=>`<details name="map"><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></div>`).join('');
 
-/* круг, который размыкается в линию */
-const pics=[['1106_0','2017, D’SCENE'],['1083_0','2017'],['1096_0','2017'],['1001_0','2018, Diesel'],['956_0','2019, Boy London'],['948_0','2019, Khrisjoy'],['881_0','2020, Diesel'],['887_0','2020'],['851_2','2021, Zara'],['836_0','2022, Ray-Ban'],['837_0','2022, GQ Italia'],['812_0','2023, Whyred'],['807_0','2023'],['799_0','2024, обложка L’Officiel Hommes'],['786_1','2024'],['766_0','2024, Max Siedentopf'],['759_0','2025, Fucking Young!'],['752_0','2025, Bogner Fire + Ice'],['674_0','2025, Fucking Young!'],['576_1','2026, Grimelange'],['357_1','2026'],['200_7','2026, марафон']];
-const world=$('#world'),ring=$('#ring'),N=pics.length,says=[...document.querySelectorAll('.says p')];
-const cards=pics.map(([f,t])=>{const m=new Image;m.src=`img/r-${f}.webp`;m.alt=t;world.append(m);return m});
-let w,sp,R,vw,last=-1;
-const size=()=>{vw=innerWidth;w=Math.min(vw*.56,innerHeight*.3,290);sp=w*1.13;R=N*sp/2/Math.PI;world.style.setProperty('--w',w+'px');last=-1};
-const ease=t=>t*t*(3-2*t),part=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
-function draw(){
-  const r=ring.getBoundingClientRect(),p=part(-r.top,0,r.height-innerHeight);
-  if(r.top<innerHeight&&r.bottom>0&&p!==last){last=p;
-    const u=ease(part(p,.38,.56)),k=(1-u)/R,c=p<.56?part(p,0,.38)*N:part(p,.58,.97)*(N-1),turn=p<.56&&u===0?c*sp:u<1?0:c*sp;
-    cards.forEach((m,i)=>{const s=i*sp-turn,a=s*k,x=k<1e-7?s:Math.sin(a)/k,z=k<1e-7?0:(Math.cos(a)-1)/k;
-      const off=Math.abs(x)>vw*2.6;m.style.visibility=off?'hidden':'';if(!off)m.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${a.toFixed(4)}rad)`});
-    world.style.transform=`rotateX(${-10*(1-u)}deg)`;
-    ring.classList.toggle('open',u>.6);const n=p<.36?0:p<.6?1:2;says.forEach((e,i)=>e.classList.toggle('on',i===n));
-    $('#cap').textContent=pics[Math.round(p<.56?0:c)][1];}
-  requestAnimationFrame(draw)}
-size();if(calm)ring.classList.add('still');else{addEventListener('resize',size);draw()}
+const next=$('#next');if(new Date>new Date(next.dataset.until))next.innerHTML='<b>Стихии</b><span>декабрь</span>';
 
-/* силуэты практики: h это рост фигуры относительно остальных */
-[['138_v',86],['139_v',116],['140_v',84],['163_v',86],['165_v',82],['166_v',92],['167_v',94],['168_v',86]].forEach(([f,h])=>{const m=new Image;m.loading='lazy';m.src=`img/b-${f}.webp`;m.alt='';m.style.setProperty('--h',h);$('#moves').append(m)});
+/* практика: силуэты идут по кругу без конца, страницу не держат */
+const wheel=$('#wheel'),poses=[24,23,29,28,26,25,19,17,18,30].map(k=>{const m=new Image;m.src=`img/p-${k}.webp`;m.alt='';m.draggable=false;wheel.append(m);return m});
+let ang=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false,drag=null,vel=0,t0=0,raf=0,rx,h;
+const btn=$('#pause'),label=()=>btn.textContent=run?'Остановить':'Запустить';label();
+function size(){h=Math.min(innerHeight*.62,innerWidth*.95,560);wheel.style.setProperty('--h',h+'px');rx=Math.min(innerWidth*.4,h*1.25);place()}
+function place(){poses.forEach((m,i)=>{const a=ang+i/poses.length*2*Math.PI,d=(Math.cos(a)+1)/2,s=.42+.58*d;
+  m.style.transform=`translate(-50%,${(-(1-d)*h*.2).toFixed(1)}px) translateX(${(Math.sin(a)*rx).toFixed(1)}px) scale(${s.toFixed(3)})`;m.style.opacity=(.1+.9*d**2.2).toFixed(3);m.style.zIndex=Math.round(d*100)})}
+function tick(t){raf=0;const dt=Math.min(50,t-t0||16);t0=t;if(!drag){ang+=vel*dt+(run?-dt*.00028:0);vel*=.94;if(Math.abs(vel)<1e-5)vel=0}place();if(vis&&(run||drag||vel))raf=requestAnimationFrame(tick)}
+const go=()=>{if(!raf&&vis){t0=performance.now();raf=requestAnimationFrame(tick)}};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(wheel);
+wheel.onpointerdown=e=>{drag={x:e.clientX,t:e.timeStamp};vel=0;wheel.setPointerCapture(e.pointerId);go()};
+wheel.onpointermove=e=>{if(!drag)return;const d=(e.clientX-drag.x)/rx*.8;ang+=d;vel=d/Math.max(8,e.timeStamp-drag.t);drag={x:e.clientX,t:e.timeStamp}};
+wheel.onpointerup=wheel.onpointercancel=()=>{drag=null;go()};
+btn.onclick=()=>{run=!run;label();go()};
+addEventListener('resize',size);size();
 
-const P='https://www.instagram.com/p/';
-$('#brands').innerHTML=[['Grimelange','2026','DTt-9dRD-NF'],['Bogner Fire + Ice','2025','DKRKXA2Nnje'],['Fucking Young!','2025','DFK5fwHN_V4'],['L’Officiel Hommes, обложка','2024','C5lX4g1tjx8'],['Norse Projects × Adidas','2023','CwNUdy8NRQ5'],['Whyred','2023','Cr0p25XtrZw'],['Springfield','2023','CpxOfROtS-G'],['GQ Italia','2022','CdRJsJ1tN6c'],['Liu Jo Uomo','2022','CcYaSKmNT5w'],['Ray-Ban','2022','CbvZCIUNBCp'],['Herno Laminar','2022','CZG4BSYNUv1'],['Zara','2021','CTpJ2XOtOPt'],['Diesel, Kings of Denim','2020','CED1lSEnfWN'],['Stone Island','2020','B8T9p3VHUv5'],['Z Zegna, лукбук на Vogue','2019','BsY8cFcBtss'],['Isabel Benenato, показ','2019','Bsnx6dHFG-B'],['Timberland','2019','BsJQ0xqBdi0'],['Mr. Burberry, Esquire SG','2017','BTq1Zc9gN1S']].map(([n,y,u])=>`<li><a href="${P}${u}/"><b>${n}</b><i>${y}</i></a></li>`).join('');
+const strip=$('#strip');
+strip.innerHTML=[['576_1','Grimelange','2026','DTt-9dRD-NF'],['759_0','Fucking Young!','2025','DFK5fwHN_V4'],['752_0','Bogner Fire + Ice','2025','DKRKXA2Nnje'],['799_0','L’Officiel Hommes, обложка','2024','C5lX4g1tjx8'],['814_0','Springfield','2023','CpxOfROtS-G'],['837_0','GQ Italia','2022','CdRJsJ1tN6c'],['841_1','Ray-Ban','2022','CbvZCIUNBCp'],['851_2','Zara','2021','CTpJ2XOtOPt'],['881_0','Diesel','2020','CED1lSEnfWN'],['918_0','Stone Island','2020','B8T9p3VHUv5'],['948_0','Khrisjoy','2019','Bz-NhTIoVTC']]
+.map(([f,n,y,u])=>`<li><a href="https://www.instagram.com/p/${u}/"><img src="img/e-${f}.webp" alt="" loading="lazy" width="880" height="1100"><b>${n}</b><span>${y}</span></a></li>`).join('');
+document.querySelectorAll('.ar button').forEach(b=>b.onclick=()=>strip.scrollBy({left:b.dataset.d*strip.clientWidth*.7,behavior:'smooth'}));
